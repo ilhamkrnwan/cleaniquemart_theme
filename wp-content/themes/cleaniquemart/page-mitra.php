@@ -17,6 +17,10 @@ get_header();
 $theme_uri = get_template_directory_uri();
 $img_dir   = $theme_uri . '/assets/images/';
 
+$dynamic_outlets = function_exists( 'cleaniquemart_get_all_outlets' ) ? cleaniquemart_get_all_outlets() : array();
+if ( ! empty( $dynamic_outlets ) ) {
+	$outlets = $dynamic_outlets;
+} else {
 $outlets = array(
 	array(
 		'id'         => 'tapos-depok',
@@ -343,6 +347,7 @@ $outlets = array(
 		)
 	),
 );
+}
 ?>
 
 <main id="main-content" class="oxygen-main-content">
@@ -375,8 +380,6 @@ $outlets = array(
 		</div>
 	</section>
 
-
-
 	<!-- Interactive Search & Region Filter Toolbar -->
 	<section style="background:#ffffff;padding:20px 20px 30px 20px;border-bottom:1px solid #f1f5f9;">
 		<div style="max-width:1160px;margin:0 auto;">
@@ -384,19 +387,19 @@ $outlets = array(
 				<!-- Region Filter Buttons -->
 				<div class="cm-filter-group" style="display:flex;flex-wrap:wrap;gap:8px;">
 					<button type="button" class="cm-filter-btn active" data-filter="all" style="padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid #0c00ff;background:#0c00ff;color:#ffffff;cursor:pointer;transition:all 0.2s;">
-						Semua Wilayah (12)
+						Semua Wilayah (<?php echo count( $outlets ); ?>)
 					</button>
 					<button type="button" class="cm-filter-btn" data-filter="jabodetabek" style="padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid #cbd5e1;background:#ffffff;color:#475569;cursor:pointer;transition:all 0.2s;">
-						Jabodetabek (2)
+						Jabodetabek
 					</button>
 					<button type="button" class="cm-filter-btn" data-filter="jateng-diy" style="padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid #cbd5e1;background:#ffffff;color:#475569;cursor:pointer;transition:all 0.2s;">
-						Jawa Tengah &amp; DIY (6)
+						Jawa Tengah &amp; DIY
 					</button>
 					<button type="button" class="cm-filter-btn" data-filter="jatim" style="padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid #cbd5e1;background:#ffffff;color:#475569;cursor:pointer;transition:all 0.2s;">
-						Jawa Timur (2)
+						Jawa Timur
 					</button>
 					<button type="button" class="cm-filter-btn" data-filter="sumatera" style="padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid #cbd5e1;background:#ffffff;color:#475569;cursor:pointer;transition:all 0.2s;">
-						Sumatera (2)
+						Sumatera
 					</button>
 				</div>
 
@@ -420,9 +423,11 @@ $outlets = array(
 			<div id="div_block-17-162" class="ct-div-block">
 				<?php foreach ( $outlets as $index => $o ) : 
 					$wa_msg = 'Halo ' . $o['name'] . ', saya ingin bertanya mengenai stok sabun isi ulang curah dan deterjen laundry di outlet Anda.';
-					$wa_url = cleaniquemart_get_wa_url( $wa_msg );
-					$gmaps_url = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $o['name'] . ' ' . $o['addr'] );
-					$img_url   = $img_dir . $o['image'];
+					$wa_phone = ! empty( $o['phone'] ) ? $o['phone'] : '087885590088';
+					$wa_url = cleaniquemart_get_wa_url( $wa_msg, $wa_phone );
+					$gmaps_url = ! empty( $o['maps_query'] ) ? ( filter_var( $o['maps_query'], FILTER_VALIDATE_URL ) ? $o['maps_query'] : 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $o['maps_query'] ) ) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $o['name'] . ' ' . $o['addr'] );
+					$img_url   = ! empty( $o['image'] ) ? ( ( strpos( $o['image'], 'http' ) === 0 ) ? $o['image'] : $img_dir . $o['image'] ) : $img_dir . 'cleanique-mart-tapos-depok.webp';
+					$detail_url = home_url( '/mitra/' . $o['id'] . '/' );
 				?>
 					<div 
 						class="cm-outlet-item" 
@@ -473,7 +478,7 @@ $outlets = array(
 						<!-- Card Actions (Always pinned to bottom) -->
 						<div style="padding:0 20px 22px 20px;">
 							<a 
-								href="<?php echo esc_url( home_url( '/detail-mitra/?mitra=' . $o['id'] ) ); ?>"
+								href="<?php echo esc_url( $detail_url ); ?>"
 								class="cm-btn-detail-mitra"
 								style="width:100%;display:flex;align-items:center;justify-content:center;background:#0c00ff;color:#ffffff;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(12,0,255,0.2);transition:all 0.2s;text-decoration:none;box-sizing:border-box;"
 								onmouseover="this.style.background='#0900cc';this.style.transform='translateY(-1px)';"
@@ -488,7 +493,9 @@ $outlets = array(
 
 			<!-- No Results Found Message (hidden by default) -->
 			<div id="cm-no-results" style="display:none;text-align:center;padding:60px 20px;background:#ffffff;border:1px dashed #cbd5e1;border-radius:16px;margin-top:30px;">
-				<div style="font-size:40px;margin-bottom:12px;">🔍</div>
+				<div style="margin-bottom:14px;color:#94a3b8;">
+					<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				</div>
 				<h3 style="font-size:20px;font-weight:700;color:#0f172a;margin-bottom:8px;">Cabang Tidak Ditemukan</h3>
 				<p style="color:#64748b;font-size:15px;max-width:500px;margin:0 auto 20px auto;">
 					Kota yang Anda cari belum memiliki mitra resmi Cleanique Mart. Ini adalah kesempatan terbaik Anda untuk menjadi pelopor pertama di kota Anda!
@@ -516,14 +523,17 @@ $outlets = array(
 			</p>
 
 			<div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:35px;">
-				<div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
-					✓ 100% Laba Milik Anda (0% Royalti)
+				<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+					<span>100% Laba Milik Anda (0% Royalti)</span>
 				</div>
-				<div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
-					✓ Fasilitas Rak 8 Kontainer Siap Jual
+				<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+					<span>Fasilitas Rak 8 Kontainer Siap Jual</span>
 				</div>
-				<div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
-					✓ Didampingi Sampai Buka Toko
+				<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+					<span>Didampingi Sampai Buka Toko</span>
 				</div>
 			</div>
 

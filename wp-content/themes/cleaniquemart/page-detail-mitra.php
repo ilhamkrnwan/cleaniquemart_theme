@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template Name: Detail Mitra
  *
@@ -17,7 +17,10 @@ get_header();
 $theme_uri = get_template_directory_uri();
 $img_dir   = $theme_uri . '/assets/images/';
 
-// === Data seluruh outlet (sinkron dengan page-mitra.php) ===
+$dynamic_outlets = function_exists( 'cleaniquemart_get_all_outlets' ) ? cleaniquemart_get_all_outlets() : array();
+if ( ! empty( $dynamic_outlets ) ) {
+	$outlets = $dynamic_outlets;
+} else {
 $outlets = array(
 	array(
 		'id'         => 'tapos-depok',
@@ -32,6 +35,9 @@ $outlets = array(
 		'image'      => 'cleanique-mart-tapos-depok.webp',
 		'maps_query' => 'Cleanique+Mart+Tapos+Depok',
 		'status'     => 'Mitra Resmi Terverifikasi',
+		'instagram'  => 'https://instagram.com/cleaniquemart_tapos',
+		'tiktok'     => 'https://tiktok.com/@cleaniquemart.depok',
+		'facebook'   => 'https://facebook.com/cleaniquemart.tapos',
 		'services'   => array(
 			'Depot Isi Ulang Sabun Curah (Deterjen Matic, Softener, Cuci Piring, Karbol Lantai, Pembersih Kaca)',
 			'Koleksi Lengkap 30 Varian Bibit Parfum Laundry Grade A',
@@ -344,31 +350,86 @@ $outlets = array(
 		),
 	),
 );
+}
 
-// === Ambil outlet berdasarkan ?mitra= param ===
-$mitra_id = isset( $_GET['mitra'] ) ? sanitize_key( $_GET['mitra'] ) : '';
+// === Ambil outlet berdasarkan pretty rewrite var 'mitra' atau ?mitra= param ===
+$mitra_slug_var = get_query_var( 'mitra' );
 
-// Cari outlet
+// Jika diakses via ?mitra=..., lakukan redirect 301 otomatis ke pretty URL /mitra/<slug>/
+if ( empty( $mitra_slug_var ) && isset( $_GET['mitra'] ) && ! empty( $_GET['mitra'] ) ) {
+	$redirect_slug = sanitize_key( $_GET['mitra'] );
+	wp_safe_redirect( home_url( '/mitra/' . $redirect_slug . '/' ), 301 );
+	exit;
+}
+
+$mitra_id = ! empty( $mitra_slug_var ) ? sanitize_key( $mitra_slug_var ) : ( isset( $_GET['mitra'] ) ? sanitize_key( $_GET['mitra'] ) : '' );
+
+// Cari outlet (cocokkan id atau slug)
 $outlet = null;
 foreach ( $outlets as $o ) {
-	if ( $o['id'] === $mitra_id ) {
+	if ( $o['id'] === $mitra_id || ( isset( $o['slug'] ) && $o['slug'] === $mitra_id ) ) {
 		$outlet = $o;
 		break;
 	}
 }
 
-// Jika tidak ditemukan, redirect ke halaman mitra
+// Jika tidak ditemukan, redirect ke direktori mitra
 if ( ! $outlet ) {
-	wp_redirect( home_url( '/mitra-cleanique-mart/' ) );
+	wp_safe_redirect( home_url( '/mitra-cleanique-mart/' ) );
 	exit;
 }
 
-$img_url  = $img_dir . $outlet['image'];
-$wa_msg   = 'Halo ' . $outlet['name'] . ', saya ingin bertanya mengenai stok sabun isi ulang curah dan deterjen laundry di outlet Anda.';
-$wa_url   = cleaniquemart_get_wa_url( $wa_msg );
-$maps_url = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $outlet['name'] . ' ' . $outlet['addr'] );
-$back_url = home_url( '/mitra-cleanique-mart/' );
+$img_url       = ! empty( $outlet['image'] ) ? ( ( strpos( $outlet['image'], 'http' ) === 0 ) ? $outlet['image'] : $img_dir . $outlet['image'] ) : $img_dir . 'cleanique-mart-tapos-depok.webp';
+$wa_msg        = 'Halo ' . $outlet['name'] . ', saya ingin bertanya mengenai stok sabun isi ulang curah dan deterjen laundry di outlet Anda.';
+$wa_phone      = ! empty( $outlet['phone'] ) ? $outlet['phone'] : '087885590088';
+$wa_url        = cleaniquemart_get_wa_url( $wa_msg, $wa_phone );
+$maps_url      = ! empty( $outlet['maps_query'] ) ? ( filter_var( $outlet['maps_query'], FILTER_VALIDATE_URL ) ? $outlet['maps_query'] : 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $outlet['maps_query'] ) ) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $outlet['name'] . ' ' . $outlet['addr'] );
+$back_url      = home_url( '/mitra-cleanique-mart/' );
+
+$ig_url        = ! empty( $outlet['instagram'] ) ? $outlet['instagram'] : 'https://www.instagram.com/cleaniquemart_official';
+$tiktok_url    = ! empty( $outlet['tiktok'] ) ? $outlet['tiktok'] : 'https://www.tiktok.com/@cleaniquemart.official';
+$fb_url        = ! empty( $outlet['facebook'] ) ? $outlet['facebook'] : 'https://www.facebook.com/cleaniquemart.official';
+$canonical_url = home_url( '/mitra/' . $outlet['id'] . '/' );
+$share_title   = 'Pusat Isi Ulang Sabun Curah di ' . $outlet['city'] . ' - ' . $outlet['name'];
+$share_wa_text = 'Tempat isi ulang sabun curah resmi berizin PKRT Kemenkes RI di ' . $outlet['city'] . ': ' . $outlet['name'] . ' ' . $canonical_url;
+
+$gallery_items = function_exists( 'cleaniquemart_get_outlet_gallery_items' ) ? cleaniquemart_get_outlet_gallery_items( $outlet, $img_dir ) : array();
 ?>
+
+<style>
+.cm-outlet-gallery-item {
+	transition: all 0.25s ease;
+}
+.cm-outlet-gallery-item:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 24px rgba(12, 0, 255, 0.14) !important;
+	border-color: #0c00ff !important;
+}
+.cm-outlet-gallery-item img {
+	transition: transform 0.4s ease;
+}
+.cm-outlet-gallery-item:hover img {
+	transform: scale(1.05);
+}
+.cm-hero-main-photo img {
+	transition: transform 0.4s ease;
+}
+.cm-hero-main-photo:hover img {
+	transform: scale(1.02);
+}
+@media (max-width: 680px) {
+	.cm-outlet-gallery-grid {
+		grid-template-columns: 1fr !important;
+		gap: 14px !important;
+	}
+	.cm-outlet-gallery-item {
+		height: 220px !important;
+	}
+	.cm-detail-mitra-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+</style>
 
 <main id="main-content" class="oxygen-main-content">
 
@@ -431,15 +492,78 @@ $back_url = home_url( '/mitra-cleanique-mart/' );
 				<!-- Kolom Kiri: Detail Lengkap -->
 				<div style="display:flex;flex-direction:column;gap:24px;">
 
-					<!-- Foto Outlet -->
+					<!-- Foto Outlet Utama -->
 					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05);">
-						<div style="position:relative;height:380px;overflow:hidden;background:#0f172a;">
+						<a href="<?php echo esc_url( $img_url ); ?>" 
+						   class="cm-lightbox-trigger cm-hero-main-photo" 
+						   data-title="<?php echo esc_attr( $outlet['name'] ); ?>" 
+						   data-desc="Foto Gerai Resmi Cleanique Mart - <?php echo esc_attr( $outlet['city'] ); ?>"
+						   title="<?php echo esc_attr( $outlet['name'] ); ?>"
+						   style="position:relative;height:380px;overflow:hidden;background:#0f172a;display:block;text-decoration:none;">
 							<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $outlet['name'] ); ?>"
 							     style="width:100%;height:100%;object-fit:cover;display:block;" loading="eager">
-							<div style="position:absolute;bottom:16px;left:16px;right:16px;background:rgba(15,23,42,0.85);color:#fff;padding:12px 16px;border-radius:12px;backdrop-filter:blur(6px);">
-								<div style="font-size:12px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Foto Gerai Resmi</div>
-								<div style="font-size:15px;font-weight:700;color:#fff;"><?php echo esc_html( $outlet['name'] ); ?></div>
+						</a>
+					</div>
+
+					<!-- Galeri Foto Outlet & Depot Sabun -->
+					<?php if ( ! empty( $gallery_items ) ) : ?>
+					<div class="cm-outlet-gallery-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
+						<div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
+							<h2 style="font-family:'Lexend',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin:0;display:flex;align-items:center;gap:8px;">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+								Galeri Foto Gerai &amp; Depot Sabun
+							</h2>
+						</div>
+
+						<!-- Grid Foto 2x2 (Responsive) dengan Integrasi Lightbox Modal -->
+						<div class="cm-gallery-grid cm-outlet-gallery-grid" style="display:grid;grid-template-columns:repeat(2, 1fr);gap:16px;">
+							<?php foreach ( $gallery_items as $item ) : ?>
+							<a href="<?php echo esc_url( $item['url'] ); ?>" 
+							   class="cm-lightbox-trigger cm-outlet-gallery-item" 
+							   data-title="<?php echo esc_attr( $item['title'] ); ?>" 
+							   data-desc="<?php echo esc_attr( $item['desc'] ); ?>"
+							   title="<?php echo esc_attr( $item['title'] ); ?>"
+							   style="position:relative;display:block;height:210px;border-radius:14px;overflow:hidden;background:#0f172a;border:1px solid #e2e8f0;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+								
+								<img src="<?php echo esc_url( $item['url'] ); ?>" 
+								     alt="<?php echo esc_attr( $item['title'] ); ?>" 
+								     loading="lazy"
+								     style="width:100%;height:100%;object-fit:cover;display:block;">
+
+								<!-- Gradient Overlay & Clean Title Only -->
+								<div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 65%, transparent 100%);color:#ffffff;pointer-events:none;">
+									<div style="font-family:'Lexend',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,0.6);">
+										<?php echo esc_html( $item['title'] ); ?>
+									</div>
+								</div>
+							</a>
+							<?php endforeach; ?>
+						</div>
+					</div>
+					<?php endif; ?>
+
+					<!-- Artikel / Narasi Gerai -->
+					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:28px 32px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
+						<h2 style="font-family:'Lexend',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin:0 0 16px 0;display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+							Tentang Gerai Cleanique Mart <?php echo esc_html( $outlet['city'] ); ?>
+						</h2>
+
+						<div style="font-size:14.5px;line-height:1.8;color:#475569;display:flex;flex-direction:column;gap:14px;">
+							<p style="margin:0;">
+								Gerai resmi <strong><?php echo esc_html( $outlet['name'] ); ?></strong> merupakan stasiun pengisian ulang (<em>refill station</em>) sabun curah dan penyedia kebutuhan chemical laundry berstandar pabrik langsung. Kami melayani kebutuhan harian rumah tangga, pemilik kos-kosan, hingga pelaku usaha laundry di wilayah <strong><?php echo esc_html( $outlet['city'] ); ?></strong> dan sekitarnya.
+							</p>
+							<p style="margin:0;">
+								Dengan sistem isi ulang bawa wadah sendiri, Anda dapat menghemat pengeluaran sabun hingga 50% sekaligus membantu mengurangi sampah plastik sekali pakai. Seluruh produk kami telah memiliki izin edar resmi <strong>PKRT Kemenkes RI</strong> dengan formula berdaya bersih tinggi, ramah lingkungan, dan lembut di tangan.
+							</p>
+							<p style="margin:0;">
+								Tersedia deterjen cair matic, softener pelembut pakaian, sabun cuci piring konsentrat, karbol wangi/sereh, hand soap, hingga lebih dari 30 koleksi varian parfum laundry tahan lama. Kami melayani pembelian eceran mulai 1 liter maupun pasokan jerigen partai besar untuk kebutuhan usaha.
+							</p>
+							<?php if ( ! empty( $outlet['content'] ) ) : ?>
+							<div style="margin-top:6px;padding-top:12px;border-top:1px dashed #e2e8f0;">
+								<?php echo wp_kses_post( wpautop( $outlet['content'] ) ); ?>
 							</div>
+							<?php endif; ?>
 						</div>
 					</div>
 
@@ -497,37 +621,38 @@ $back_url = home_url( '/mitra-cleanique-mart/' );
 						</div>
 					</div>
 
-					<!-- Layanan & Produk -->
-					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
-						<h2 style="font-family:'Lexend',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin:0 0 20px 0;display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-							Layanan &amp; Produk Tersedia
-						</h2>
-						<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
-							<?php foreach ( $outlet['services'] as $service ) : ?>
-							<li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#334155;line-height:1.55;">
-								<svg style="flex-shrink:0;color:#16a34a;margin-top:1px;" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-								<span><?php echo esc_html( $service ); ?></span>
-							</li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-
-					<!-- Fasilitas -->
-					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
-						<h2 style="font-family:'Lexend',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin:0 0 20px 0;display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-							Fasilitas Depot
-						</h2>
-						<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-							<?php foreach ( $outlet['facilities'] as $facility ) : ?>
-							<div style="display:flex;align-items:flex-start;gap:9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;line-height:1.45;">
-								<svg style="flex-shrink:0;color:#0c00ff;margin-top:1px;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-								<span><?php echo esc_html( $facility ); ?></span>
-							</div>
-							<?php endforeach; ?>
+					<!-- Peta Lokasi Google Maps Embed -->
+					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
+						<div style="padding:20px 24px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+							<h2 style="font-family:'Lexend',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin:0;display:flex;align-items:center;gap:8px;">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+								Peta Lokasi Google Maps
+							</h2>
+							<a href="<?php echo esc_url( $maps_url ); ?>" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#0c00ff;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+								Buka Aplikasi Peta &rarr;
+							</a>
+						</div>
+						<div style="position:relative;width:100%;height:360px;background:#f8fafc;line-height:0;">
+							<?php if ( ! empty( $outlet['maps_embed'] ) && strpos( $outlet['maps_embed'], '<iframe' ) !== false ) : ?>
+								<div style="width:100%;height:100%;">
+									<?php echo preg_replace( '/<iframe/i', '<iframe style="width:100% !important; height:100% !important; border:0 !important; display:block !important;"', $outlet['maps_embed'] ); ?>
+								</div>
+							<?php else : 
+								$detail_embed_query = ! empty( $outlet['maps_query'] ) && ! filter_var( $outlet['maps_query'], FILTER_VALIDATE_URL ) ? $outlet['maps_query'] : ( ! empty( $outlet['addr'] ) ? ( $outlet['name'] . ' ' . $outlet['addr'] ) : $outlet['name'] );
+							?>
+								<iframe 
+									src="https://maps.google.com/maps?q=<?php echo urlencode( $detail_embed_query ); ?>&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+									width="100%" 
+									height="100%" 
+									style="border:0;width:100%;height:100%;display:block;" 
+									allowfullscreen="" 
+									loading="lazy" 
+									referrerpolicy="no-referrer-when-downgrade">
+								</iframe>
+							<?php endif; ?>
 						</div>
 					</div>
+
 
 				</div><!-- Kolom Kiri -->
 
@@ -573,6 +698,82 @@ $back_url = home_url( '/mitra-cleanique-mart/' );
 						</div>
 					</div>
 
+					<!-- Media Sosial Gerai -->
+					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+						<div style="font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px;display:flex;align-items:center;gap:7px;">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+							Media Sosial Gerai
+						</div>
+						<div style="display:flex;gap:8px;flex-wrap:wrap;">
+							<a href="<?php echo esc_url( $ig_url ); ?>" target="_blank" rel="noopener noreferrer"
+							   style="flex:1;min-width:90px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;background:#fdf2f8;border:1px solid #fbcfe8;color:#db2777;font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#db2777';this.style.color='#fff';"
+							   onmouseout="this.style.background='#fdf2f8';this.style.color='#db2777';">
+								<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+								<span>Instagram</span>
+							</a>
+							<a href="<?php echo esc_url( $tiktok_url ); ?>" target="_blank" rel="noopener noreferrer"
+							   style="flex:1;min-width:85px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#0f172a';this.style.color='#fff';"
+							   onmouseout="this.style.background='#f8fafc';this.style.color='#0f172a';">
+								<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-2.04-.52 4.79 4.79 0 0 1-1-.87l1.04-.79c.92.83 2.1 1.3 3.32 1.33v-3.4c-.12-.02-.24-.03-.36-.04z"/></svg>
+								<span>TikTok</span>
+							</a>
+							<a href="<?php echo esc_url( $fb_url ); ?>" target="_blank" rel="noopener noreferrer"
+							   style="flex:1;min-width:90px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1877f2;font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#1877f2';this.style.color='#fff';"
+							   onmouseout="this.style.background='#eff6ff';this.style.color='#1877f2';">
+								<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+								<span>Facebook</span>
+							</a>
+						</div>
+					</div>
+
+					<!-- Bagikan Gerai Ini -->
+					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+						<div style="font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px;display:flex;align-items:center;gap:7px;">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0c00ff" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+							Bagikan Gerai Ini
+						</div>
+						<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;">
+							<!-- WhatsApp -->
+							<a href="https://api.whatsapp.com/send?text=<?php echo urlencode( $share_wa_text ); ?>" 
+							   target="_blank" rel="noopener noreferrer" 
+							   title="Bagikan ke WhatsApp"
+							   style="display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#16a34a';this.style.color='#fff';"
+							   onmouseout="this.style.background='#f0fdf4';this.style.color='#16a34a';">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+							</a>
+							<!-- Facebook -->
+							<a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode( $canonical_url ); ?>" 
+							   target="_blank" rel="noopener noreferrer"
+							   title="Bagikan ke Facebook"
+							   style="display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1877f2;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#1877f2';this.style.color='#fff';"
+							   onmouseout="this.style.background='#eff6ff';this.style.color='#1877f2';">
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+							</a>
+							<!-- X / Twitter -->
+							<a href="https://twitter.com/intent/tweet?text=<?php echo urlencode( $share_title ); ?>&url=<?php echo urlencode( $canonical_url ); ?>" 
+							   target="_blank" rel="noopener noreferrer"
+							   title="Bagikan ke X"
+							   style="display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;text-decoration:none;transition:all 0.2s;"
+							   onmouseover="this.style.background='#0f172a';this.style.color='#fff';"
+							   onmouseout="this.style.background='#f8fafc';this.style.color='#0f172a';">
+								<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+							</a>
+							<!-- Copy Link -->
+							<button onclick="shareOrCopyOutlet()" id="btn-share-link"
+							        title="Salin Tautan Gerai"
+							        style="display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;color:#475569;cursor:pointer;transition:all 0.2s;"
+							        onmouseover="this.style.borderColor='#0c00ff';this.style.color='#0c00ff';this.style.background='#eff6ff';"
+							        onmouseout="this.style.borderColor='#cbd5e1';this.style.color='#475569';this.style.background='#f8fafc';">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+							</button>
+						</div>
+					</div>
+
 					<!-- Quick Service Chips -->
 					<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;box-shadow:0 4px 14px rgba(0,0,0,0.04);">
 						<div style="font-size:13px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;">Layanan Unggulan</div>
@@ -600,30 +801,121 @@ $back_url = home_url( '/mitra-cleanique-mart/' );
 		</div>
 	</section>
 
+	<!-- Closing CTA Gerai Mitra -->
+	<section style="background:#0f172a;color:#ffffff;padding:48px 20px;text-align:center;">
+		<div style="max-width:720px;margin:0 auto;">
+			<h2 style="font-family:'Lexend',sans-serif;font-size:clamp(20px,2.5vw,26px);font-weight:800;color:#ffffff;margin:0 0 10px 0;line-height:1.3;">
+				Pesan Sabun Isi Ulang di <?php echo esc_html( $outlet['name'] ); ?>
+			</h2>
+			<p style="font-size:14.5px;color:#94a3b8;margin:0 0 24px 0;line-height:1.6;">
+				Kunjungi gerai kami langsung di <?php echo esc_html( $outlet['city'] ); ?> atau hubungi via WhatsApp untuk cek stok dan pemesanan pasokan laundry.
+			</p>
+			<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+				<a href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener noreferrer"
+				   style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#ffffff;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.3);">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+					Hubungi via WhatsApp
+				</a>
+				<a href="<?php echo esc_url( $maps_url ); ?>" target="_blank" rel="noopener noreferrer"
+				   style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#ffffff;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+					Petunjuk Arah Maps
+				</a>
+			</div>
+			<div style="margin-top:20px;font-size:13px;color:#94a3b8;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;line-height:1.5;">
+				<span style="display:inline-flex;align-items:center;gap:6px;">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+					<span><?php echo esc_html( $outlet['addr'] ); ?></span>
+				</span>
+				<?php if ( ! empty( $outlet['hours'] ) ) : ?>
+				<span style="color:#475569;display:inline-block;">•</span>
+				<span style="display:inline-flex;align-items:center;gap:6px;">
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+					<span><?php echo esc_html( $outlet['hours'] ); ?></span>
+				</span>
+				<?php endif; ?>
+			</div>
+
+			<!-- Sosmed & Share Row in Closing CTA -->
+			<div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;">
+				<div style="display:flex;align-items:center;gap:10px;">
+					<span style="font-size:12px;color:#94a3b8;font-weight:600;">Sosmed Gerai:</span>
+					<a href="<?php echo esc_url( $ig_url ); ?>" target="_blank" rel="noopener noreferrer" title="Instagram Gerai" style="color:#cbd5e1;transition:color 0.2s;display:inline-flex;" onmouseover="this.style.color='#f472b6'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+					</a>
+					<a href="<?php echo esc_url( $tiktok_url ); ?>" target="_blank" rel="noopener noreferrer" title="TikTok Gerai" style="color:#cbd5e1;transition:color 0.2s;display:inline-flex;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-2.04-.52 4.79 4.79 0 0 1-1-.87l1.04-.79c.92.83 2.1 1.3 3.32 1.33v-3.4c-.12-.02-.24-.03-.36-.04z"/></svg>
+					</a>
+					<a href="<?php echo esc_url( $fb_url ); ?>" target="_blank" rel="noopener noreferrer" title="Facebook Gerai" style="color:#cbd5e1;transition:color 0.2s;display:inline-flex;" onmouseover="this.style.color='#60a5fa'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+					</a>
+				</div>
+				<span style="color:#475569;display:inline-block;">•</span>
+				<div style="display:flex;align-items:center;gap:10px;">
+					<span style="font-size:12px;color:#94a3b8;font-weight:600;">Bagikan:</span>
+					<a href="https://api.whatsapp.com/send?text=<?php echo urlencode( $share_wa_text ); ?>" target="_blank" rel="noopener noreferrer" title="Bagikan ke WhatsApp" style="color:#cbd5e1;transition:color 0.2s;display:inline-flex;" onmouseover="this.style.color='#4ade80'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+					</a>
+					<a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode( $canonical_url ); ?>" target="_blank" rel="noopener noreferrer" title="Bagikan ke Facebook" style="color:#cbd5e1;transition:color 0.2s;display:inline-flex;" onmouseover="this.style.color='#60a5fa'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+					</a>
+					<button onclick="shareOrCopyOutlet()" title="Salin Tautan" style="background:none;border:none;padding:0;color:#cbd5e1;cursor:pointer;display:inline-flex;transition:color 0.2s;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#cbd5e1'">
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+					</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
 </main>
 
 <!-- Toast Notification -->
-<div id="cm-copy-toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:12px 24px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:all 0.3s ease;z-index:9999;white-space:nowrap;pointer-events:none;">
-	✓ Alamat berhasil disalin ke clipboard!
+<div id="cm-copy-toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:12px 24px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:all 0.3s ease;z-index:9999;white-space:nowrap;pointer-events:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+	<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+	<span id="cm-toast-text">Alamat berhasil disalin ke clipboard!</span>
 </div>
 
 <script>
-function copyAddress() {
-	var addr = <?php echo wp_json_encode( $outlet['name'] . ' - ' . $outlet['addr'] ); ?>;
-	if (navigator.clipboard) {
-		navigator.clipboard.writeText(addr).then(function() {
-			showCopyToast();
-		});
-	}
-}
-function showCopyToast() {
+function showCopyToast(msg) {
 	var t = document.getElementById('cm-copy-toast');
+	var textEl = document.getElementById('cm-toast-text');
+	if (textEl && msg) {
+		textEl.textContent = msg;
+	}
 	t.style.opacity = '1';
 	t.style.transform = 'translateX(-50%) translateY(0)';
 	setTimeout(function() {
 		t.style.opacity = '0';
 		t.style.transform = 'translateX(-50%) translateY(20px)';
 	}, 2500);
+}
+function copyAddress() {
+	var addr = <?php echo wp_json_encode( $outlet['name'] . ' - ' . $outlet['addr'] ); ?>;
+	if (navigator.clipboard) {
+		navigator.clipboard.writeText(addr).then(function() {
+			showCopyToast('Alamat berhasil disalin ke clipboard!');
+		});
+	}
+}
+function copyPageUrl() {
+	var url = <?php echo wp_json_encode( $canonical_url ); ?>;
+	if (navigator.clipboard) {
+		navigator.clipboard.writeText(url).then(function() {
+			showCopyToast('Tautan gerai berhasil disalin ke clipboard!');
+		});
+	}
+}
+function shareOrCopyOutlet() {
+	var shareData = {
+		title: <?php echo wp_json_encode( $outlet['name'] . ' - Cleanique Mart' ); ?>,
+		text: <?php echo wp_json_encode( 'Pusat Isi Ulang Sabun Curah Resmi di ' . $outlet['city'] . ' - ' . $outlet['name'] ); ?>,
+		url: <?php echo wp_json_encode( $canonical_url ); ?>
+	};
+	if (navigator.share) {
+		navigator.share(shareData).catch(function() {});
+	} else {
+		copyPageUrl();
+	}
 }
 </script>
 

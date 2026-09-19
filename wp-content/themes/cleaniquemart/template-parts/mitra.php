@@ -40,7 +40,7 @@ $wa_url  = cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Mau Minta In
 				</div>
 				<div class="cm-mitra-body">
 					<p class="cm-mitra-quote">
-						"Sudah 19 tahun saya berbisnis pada sektor Household. Namun ketika saya menjadi Mitra Depo Cleanique, <strong>banyak sekali dukungan yang tidak saya dapatkan di perusahaan lain</strong>. Pasokan sangat konsisten dan perizinan PKRT Kemenkes resmi membuat langganan laundry makin percaya."
+						"Selama menjalankan bisnis, banyak ilmu dan pembelajaran yang didapat. Alhamdulillah ada mimin konsultan yang siap membantu, bila bingung terkait product knowledge-nya. Namun, karena minimnya pengguna refil sabun secara offline, perlu usaha lebih untuk mengembangkannya. Semoga kedepannya, dari pihak CM bisa membantu memberikan ide/tips/ilmu buat mengembangkan usaha ini secara online/offline. Terima kasih dan sukses selalu🙏🏻"
 					</p>
 					<div class="cm-mitra-author">
 						<div class="cm-mitra-avatar">WD</div>

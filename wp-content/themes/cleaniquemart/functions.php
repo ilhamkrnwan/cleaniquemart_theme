@@ -14,6 +14,9 @@ define( 'CLEANIQUEMART_VERSION', '2.0.9' );
 define( 'CLEANIQUEMART_DIR', get_template_directory() );
 define( 'CLEANIQUEMART_URI', get_template_directory_uri() );
 
+// Custom Post Type: Cabang Mitra / Outlet
+require_once CLEANIQUEMART_DIR . '/inc/cpt-outlets.php';
+
 /**
  * Theme Setup
  */

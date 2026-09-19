@@ -52,7 +52,7 @@ while ( have_posts() ) : the_post();
 					Pusat Edukasi Cleanique Lab
 				</div>
 
-				<h1 id="headline-5-178" class="ct-headline atomic-primary-heading" style="margin:0 auto 20px auto;font-size:42px;line-height:1.25;max-width:900px;">
+				<h1 id="headline-5-178" class="ct-headline atomic-primary-heading" style="margin:0 auto 20px auto;font-size:clamp(22px, 4.5vw, 42px);line-height:1.25;max-width:900px;width:100%;box-sizing:border-box;word-break:break-word;">
 					<span id="span-9-178" class="ct-span"><?php echo esc_html( $post_title ); ?></span>
 				</h1>
 
@@ -123,10 +123,10 @@ while ( have_posts() ) : the_post();
 			<?php endif; ?>
 
 			<!-- 2 Columns: Main Body + Sidebar -->
-			<div id="new_columns-40-178" class="ct-new-columns" style="display:flex;gap:40px;align-items:flex-start;">
+			<div id="new_columns-40-178" class="ct-new-columns cm-single-columns">
 				
 				<!-- Left Column: Main Body (70%) -->
-				<div id="div_block-41-178" class="ct-div-block" style="flex:1;min-width:0;">
+				<div id="div_block-41-178" class="ct-div-block">
 					<div id="text_block-48-178" class="ct-text-block" style="max-width:100%;">
 						<span id="span-49-178" class="ct-span oxy-stock-content-styles" style="font-size:16.5px;line-height:1.9;color:#334155;display:block;">
 							<?php the_content(); ?>
@@ -134,16 +134,16 @@ while ( have_posts() ) : the_post();
 					</div>
 
 					<!-- Direct Product Inquiry / WhatsApp Box -->
-					<div style="background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);border:1.5px solid #22c55e;border-radius:16px;padding:30px;margin-top:50px;box-shadow:0 6px 20px rgba(34,197,94,0.12);">
-						<div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;">
+					<div class="cm-wa-inquiry-box">
+						<div class="cm-wa-inquiry-inner">
 							<div style="width:52px;height:52px;border-radius:14px;background:#22c55e;color:#ffffff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
 							</div>
-							<div style="flex:1;min-width:260px;">
-								<span style="font-size:11px;font-weight:700;color:#15803d;background:#bbf7d0;padding:2px 8px;border-radius:4px;text-transform:uppercase;">
+							<div style="flex:1;min-width:0;">
+								<span style="font-size:11px;font-weight:700;color:#15803d;background:#bbf7d0;padding:2px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;margin-bottom:4px;">
 									KONSULTASI FORMULA &amp; HARGA GROSIR
 								</span>
-								<h3 style="font-family:'Lexend',sans-serif;font-size:20px;font-weight:800;color:#14532d;margin:8px 0 6px 0;">
+								<h3 style="font-family:'Lexend',sans-serif;font-size:20px;font-weight:800;color:#14532d;margin:8px 0 6px 0;line-height:1.35;">
 									Tertarik Mencoba Formula atau Memesan Produk Ini?
 								</h3>
 								<p style="font-size:14px;color:#166534;line-height:1.6;margin:0 0 18px 0;">
@@ -165,41 +165,71 @@ while ( have_posts() ) : the_post();
 					</div>
 
 					<!-- Social Share Buttons -->
-					<div style="display:flex;align-items:center;justify-content:space-between;padding:24px 0 0 0;margin-top:35px;border-top:1px solid #e2e8f0;flex-wrap:wrap;gap:14px;">
-						<div style="font-size:14px;font-weight:700;color:#475569;">
-							Bagikan Artikel Ini:
-						</div>
-						<div style="display:flex;align-items:center;gap:10px;">
-							<!-- WA Share -->
-							<a 
-								href="https://api.whatsapp.com/send?text=<?php echo rawurlencode( $post_title . ' ' . $post_permalink ); ?>" 
-								target="_blank" 
-								rel="noopener noreferrer"
-								style="display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#ffffff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;"
-							>
-								<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
-								WhatsApp
-							</a>
-							<!-- Facebook Share -->
-							<a 
-								href="https://www.facebook.com/sharer/sharer.php?u=<?php echo rawurlencode( $post_permalink ); ?>" 
-								target="_blank" 
-								rel="noopener noreferrer"
-								style="display:inline-flex;align-items:center;gap:6px;background:#1877F2;color:#ffffff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;"
-							>
-								Facebook
-							</a>
-							<!-- Twitter/X Share -->
-							<a 
-								href="https://twitter.com/intent/tweet?text=<?php echo rawurlencode( $post_title ); ?>&url=<?php echo rawurlencode( $post_permalink ); ?>" 
-								target="_blank" 
-								rel="noopener noreferrer"
-								style="display:inline-flex;align-items:center;gap:6px;background:#0f172a;color:#ffffff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;"
-							>
-								Twitter / X
-							</a>
-						</div>
+				<div class="cm-social-share-bar">
+					<div style="font-size:13px;font-weight:700;color:#64748b;letter-spacing:0.3px;">
+						Bagikan:
 					</div>
+					<div class="cm-social-share-buttons">
+
+						<!-- WhatsApp -->
+						<a href="https://api.whatsapp.com/send?text=<?php echo rawurlencode( $post_title . ' ' . $post_permalink ); ?>"
+							target="_blank" rel="noopener noreferrer"
+							class="cm-share-btn cm-share-wa"
+							aria-label="Bagikan ke WhatsApp">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+								<path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.076-1.113l-.292-.174-3.038.796.812-2.965-.19-.305A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+							</svg>
+							<span class="cm-share-tooltip">WhatsApp</span>
+						</a>
+
+						<!-- Facebook -->
+						<a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo rawurlencode( $post_permalink ); ?>"
+							target="_blank" rel="noopener noreferrer"
+							class="cm-share-btn cm-share-fb"
+							aria-label="Bagikan ke Facebook">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+							</svg>
+							<span class="cm-share-tooltip">Facebook</span>
+						</a>
+
+						<!-- Twitter / X -->
+						<a href="https://twitter.com/intent/tweet?text=<?php echo rawurlencode( $post_title ); ?>&amp;url=<?php echo rawurlencode( $post_permalink ); ?>"
+							target="_blank" rel="noopener noreferrer"
+							class="cm-share-btn cm-share-x"
+							aria-label="Bagikan ke X (Twitter)">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+							</svg>
+							<span class="cm-share-tooltip">Twitter / X</span>
+						</a>
+
+						<!-- Telegram -->
+						<a href="https://t.me/share/url?url=<?php echo rawurlencode( $post_permalink ); ?>&amp;text=<?php echo rawurlencode( $post_title ); ?>"
+							target="_blank" rel="noopener noreferrer"
+							class="cm-share-btn cm-share-tg"
+							aria-label="Bagikan ke Telegram">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+							</svg>
+							<span class="cm-share-tooltip">Telegram</span>
+						</a>
+
+						<!-- Copy Link -->
+						<button type="button"
+							class="cm-share-btn cm-share-copy"
+							onclick="(function(b){navigator.clipboard.writeText('<?php echo esc_js( $post_permalink ); ?>').then(function(){var t=b.querySelector('.cm-share-tooltip');var p=t.textContent;t.textContent='Tersalin!';setTimeout(function(){t.textContent=p;},1800);});})(this)"
+							aria-label="Salin tautan artikel">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+								<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+							</svg>
+							<span class="cm-share-tooltip">Salin Tautan</span>
+						</button>
+
+					</div>
+				</div>
 
 				</div> <!-- End Left Column (div_block-41-178) -->
 
@@ -296,24 +326,24 @@ while ( have_posts() ) : the_post();
 			     ========================================================== -->
 
 			<!-- 1. Previous & Next Navigation Cards (Full Width 2-Column Grid across 1160px) -->
-			<div class="cm-post-nav-grid" style="margin-bottom:60px;">
+			<div class="cm-post-nav-grid">
 				<?php
 				$prev_post = get_previous_post();
 				$next_post = get_next_post();
 				?>
-				<div>
+				<div class="cm-nav-item cm-nav-item-prev">
 					<?php if ( ! empty( $prev_post ) ) : 
 						$prev_thumb = has_post_thumbnail( $prev_post->ID ) ? get_the_post_thumbnail_url( $prev_post->ID, 'thumbnail' ) : $img_dir . 'omah-editt.webp';
 					?>
-						<a href="<?php echo esc_url( get_permalink( $prev_post->ID ) ); ?>" class="cm-post-nav-card">
-							<div style="width:60px;height:60px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#0f172a;">
-								<img src="<?php echo esc_url( $prev_thumb ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
+						<a href="<?php echo esc_url( get_permalink( $prev_post->ID ) ); ?>" class="cm-post-nav-card cm-post-nav-prev">
+							<div class="cm-nav-thumb">
+								<img src="<?php echo esc_url( $prev_thumb ); ?>" alt="<?php echo esc_attr( $prev_post->post_title ); ?>">
 							</div>
-							<div style="overflow:hidden;">
-								<div style="font-size:11px;font-weight:700;color:#0c00ff;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;display:flex;align-items:center;gap:4px;">
+							<div class="cm-nav-text">
+								<div class="cm-nav-label">
 									&larr; Artikel Sebelumnya
 								</div>
-								<div style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+								<div class="cm-nav-title">
 									<?php echo esc_html( $prev_post->post_title ); ?>
 								</div>
 							</div>
@@ -321,44 +351,44 @@ while ( have_posts() ) : the_post();
 					<?php endif; ?>
 				</div>
 
-				<div>
+				<div class="cm-nav-item cm-nav-item-next">
 					<?php if ( ! empty( $next_post ) ) : 
 						$next_thumb = has_post_thumbnail( $next_post->ID ) ? get_the_post_thumbnail_url( $next_post->ID, 'thumbnail' ) : $img_dir . 'omah-editt.webp';
 					?>
-						<a href="<?php echo esc_url( get_permalink( $next_post->ID ) ); ?>" class="cm-post-nav-card" style="justify-content:flex-end;text-align:right;">
-							<div style="overflow:hidden;">
-								<div style="font-size:11px;font-weight:700;color:#0c00ff;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;display:flex;align-items:center;justify-content:flex-end;gap:4px;">
+						<a href="<?php echo esc_url( get_permalink( $next_post->ID ) ); ?>" class="cm-post-nav-card cm-post-nav-next">
+							<div class="cm-nav-text">
+								<div class="cm-nav-label">
 									Artikel Selanjutnya &rarr;
 								</div>
-								<div style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+								<div class="cm-nav-title">
 									<?php echo esc_html( $next_post->post_title ); ?>
 								</div>
 							</div>
-							<div style="width:60px;height:60px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#0f172a;">
-								<img src="<?php echo esc_url( $next_thumb ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
+							<div class="cm-nav-thumb">
+								<img src="<?php echo esc_url( $next_thumb ); ?>" alt="<?php echo esc_attr( $next_post->post_title ); ?>">
 							</div>
 						</a>
 					<?php endif; ?>
 				</div>
 			</div>
 
-			<!-- 2. Dedicated Related Articles (Full Width 3-Columns Grid across 1160px) -->
-			<div class="cm-related-posts-wrap" style="margin-bottom:70px;background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
-				<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;border-bottom:1px solid #f1f5f9;padding-bottom:16px;">
+			<!-- 2. Dedicated Related Articles (Full Width Grid across 1160px) -->
+			<div class="cm-related-posts-wrap">
+				<div class="cm-related-header">
 					<div>
-						<span style="font-size:11.5px;font-weight:800;color:#0c00ff;text-transform:uppercase;letter-spacing:1px;background:#eff6ff;padding:4px 12px;border-radius:999px;border:1px solid #dbeafe;">
+						<span class="cm-related-badge">
 							REKOMENDASI BACAAN
 						</span>
-						<h3 style="font-family:'Lexend',sans-serif;font-size:24px;font-weight:800;color:#0f172a;margin:8px 0 0 0;">
+						<h3 class="cm-related-title">
 							Artikel Terkait Lainnya
 						</h3>
 					</div>
-					<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" style="font-size:14px;font-weight:700;color:#0c00ff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+					<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="cm-related-link">
 						Lihat Semua Artikel &rarr;
 					</a>
 				</div>
 
-				<div class="cm-related-grid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;">
+				<div class="cm-related-grid">
 					<?php
 					$related_query_bottom = new WP_Query( array(
 						'post_type'      => 'post',
@@ -372,23 +402,23 @@ while ( have_posts() ) : the_post();
 							$rel_thumb_bottom = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'medium' ) : $img_dir . 'omah-editt.webp';
 							$rel_reading_time = ceil( max( 1, str_word_count( strip_tags( get_the_content() ) ) / 200 ) ) . ' Menit Baca';
 					?>
-						<a href="<?php the_permalink(); ?>" class="cm-related-card" style="display:flex;flex-direction:column;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,0.04);transition:transform 0.2s ease, box-shadow 0.2s ease;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 24px rgba(0,0,0,0.08)';" onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.04)';">
-							<div style="position:relative;height:180px;overflow:hidden;background:#0f172a;">
-								<img src="<?php echo esc_url( $rel_thumb_bottom ); ?>" alt="<?php the_title_attribute(); ?>" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-								<span style="position:absolute;bottom:10px;left:10px;background:rgba(15,23,42,0.8);color:#ffffff;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;backdrop-filter:blur(3px);">
+						<a href="<?php the_permalink(); ?>" class="cm-related-card">
+							<div class="cm-related-card-img">
+								<img src="<?php echo esc_url( $rel_thumb_bottom ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
+								<span class="cm-related-time">
 									<?php echo esc_html( $rel_reading_time ); ?>
 								</span>
 							</div>
-							<div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;flex:1;">
+							<div class="cm-related-card-body">
 								<div>
-									<span style="font-size:11.5px;color:#64748b;font-weight:600;display:block;margin-bottom:6px;">
+									<span class="cm-related-date">
 										<?php echo esc_html( get_the_date( 'd M Y' ) ); ?>
 									</span>
-									<h4 style="font-family:'Lexend',sans-serif;font-size:15px;font-weight:700;color:#0f172a;line-height:1.45;margin:0 0 10px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+									<h4 class="cm-related-card-title">
 										<?php the_title(); ?>
 									</h4>
 								</div>
-								<span style="font-size:13px;font-weight:700;color:#0c00ff;margin-top:10px;display:inline-flex;align-items:center;gap:4px;">
+								<span class="cm-related-action">
 									Baca Panduan &rarr;
 								</span>
 							</div>
