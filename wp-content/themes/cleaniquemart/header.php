@@ -45,6 +45,7 @@ $theme_uri = get_template_directory_uri();
 		<link rel="stylesheet" href="<?php echo esc_url( $theme_uri ); ?>/assets/css/oxygen-178.css">
 	<?php endif; ?>
 	<link rel="stylesheet" href="<?php echo esc_url( $theme_uri ); ?>/assets/css/ctc-whatsapp.css">
+	<link rel="stylesheet" href="<?php echo esc_url( $theme_uri ); ?>/assets/css/component-banner-agent.css?v=<?php echo CLEANIQUEMART_VERSION; ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( $theme_uri ); ?>/assets/css/main.css?v=<?php echo CLEANIQUEMART_VERSION; ?>">
 
 	<!-- jQuery & Unslider Carousel -->

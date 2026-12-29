@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Front Page Component: CTA Final WhatsApp
  *
@@ -9,6 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$theme_uri = get_template_directory_uri();
+$cta_wa_url = cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Tertarik Membuka Usaha Kemitraan Cleanique Mart di Area Saya' );
 ?>
-<section id="section-1110-100" class=" ct-section" ><div class="ct-section-inner-wrap"><div id="div_block-1111-100" class="ct-div-block" ><h2 id="headline-1112-100" class="ct-headline atomic-secondary-heading">Tertarik untuk buka usaha bisnis dengan Cleanique Mart di area Anda?</h2><div id="text_block-1228-100" class="ct-text-block atomic-subheading" >Hubungi kami sekarang juga di nomor WhatsApp di bawah ini<br><b></b></div><div id="div_block-1238-100" class="ct-div-block" ><a id="link-1332-100" class="ct-link oxel_icon_button__container" href="https://api.whatsapp.com/send/?phone=6287885590088&#038;text=Halo+%2Acleaniquemart.com%2A+Saya+Mau+Minta+Informasi+Tentang+Mitra+Cleanique+Mart%2A&#038;type=phone_number&#038;app_absent=0"  rel="nofollow"  role="button"><div id="fancy_icon-1333-100" class="ct-fancy-icon oxel_icon_button_icon" ><svg id="svg-fancy_icon-1333-100"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg></div><div id="text_block-1334-100" class="ct-text-block oxel_icon_button_text" >CUSTOMER SERVICE</div></a></div></div></div></section>
+<section id="section-1110-100" class="ct-section" aria-labelledby="headline-1112-100">
+	<div class="ct-section-inner-wrap">
+		<div id="div_block-1111-100" class="ct-div-block">
+			<h2 id="headline-1112-100" class="ct-headline atomic-secondary-heading">Tertarik untuk buka usaha bisnis dengan Cleanique Mart di area Anda?</h2>
+			<p id="text_block-1228-100" class="ct-text-block atomic-subheading">Hubungi tim kami sekarang juga lewat WhatsApp di bawah ini.</p>
+			<div id="div_block-1238-100" class="ct-div-block">
+				<a id="link-1332-100" class="ct-link cm-btn-wa cm-btn-wa-light" href="<?php echo esc_url( $cta_wa_url ); ?>" target="_blank" rel="nofollow noopener">
+					<svg class="cm-btn-wa-icon" aria-hidden="true"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg>
+					<span>Hubungi Tim Kemitraan</span>
+					<svg class="cm-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

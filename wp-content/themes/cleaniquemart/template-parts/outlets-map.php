@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template Part: Outlets Directory Grid with Real Branch Photos
  *
@@ -37,10 +37,10 @@ $outlets = array(
 		'image' => 'photo6159202459784948871.jpg',
 	),
 	array( 
-		'name'  => 'Cleanique Mart Pacitan 1', 
+		'name'  => 'Cleanique Mart Temanggung 1', 
 		'city'  => 'Temanggung, Jateng', 
 		'addr'  => 'Jl. WR. Supratman No.34, Dongkelan Utara, Jampiroso',
-		'image' => 'WhatsApp-Image-2022-06-06-at-11.33.29-1.jpeg',
+		'image' => 'Thumbnail-Mitra-Cleanique-Mart-Temanggung-1.webp',
 	),
 	array( 
 		'name'  => 'Cleanique Mart Tapos Depok', 
@@ -67,16 +67,22 @@ $outlets = array(
 		'image' => 'Salinan-DEPO-CLEANIQUE-FULL-STD-640x640.png',
 	),
 	array( 
+		'name'  => 'Cleanique Mart Pacitan', 
+		'city'  => 'Pacitan, Jawa Timur', 
+		'addr'  => 'Ruko Bangunsari, Kecamatan Pacitan, Kabupaten Pacitan',
+		'image' => 'Thumbnail-Mitra-Cleanique-Mart-Pacitan.webp',
+	),
+	array( 
 		'name'  => 'Cleanique Mart Demak', 
 		'city'  => 'Demak, Jawa Tengah', 
 		'addr'  => 'Batursari, Kec. Mranggen, Demak',
 		'image' => 'Cleanique-Mart-Jambi-Dalam-Toko.webp',
 	),
 	array( 
-		'name'  => 'Cleanique Mart Pacitan 2', 
+		'name'  => 'Cleanique Mart Temanggung 2', 
 		'city'  => 'Temanggung, Jateng', 
 		'addr'  => 'Jl. Megatan No. 4 Dusun Nglarangan, Candi Mulyo, Kedu',
-		'image' => 'WhatsApp-Image-2022-06-06-at-11.33.29-1.jpeg',
+		'image' => 'Thumbnail-Mitra-Cleanique-Mart-Temanggung-2.webp',
 	),
 	array( 
 		'name'  => 'Cleanique Mart Karanganyar', 
@@ -102,7 +108,7 @@ $outlets = array(
 		<!-- Sorotan Cakupan Cabang Mitra -->
 		<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:1rem;max-width:820px;margin:0 auto 2.5rem auto;">
 			<div style="background:#FFFFFF;border:1px solid var(--cm-border);border-radius:var(--cm-radius-md);padding:1rem;text-align:center;box-shadow:var(--cm-shadow-sm);">
-				<div style="font-family:var(--cm-font-heading);font-size:1.75rem;font-weight:900;color:var(--cm-cyan-600);">12+ Cabang</div>
+				<div style="font-family:var(--cm-font-heading);font-size:1.75rem;font-weight:900;color:var(--cm-cyan-600);">13+ Cabang</div>
 				<div style="font-size:0.8rem;color:var(--cm-dark-500);margin-top:0.2rem;">Aktif Beroperasi &amp; Melayani</div>
 			</div>
 			<div style="background:#FFFFFF;border:1px solid var(--cm-border);border-radius:var(--cm-radius-md);padding:1rem;text-align:center;box-shadow:var(--cm-shadow-sm);">

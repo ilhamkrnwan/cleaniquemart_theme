@@ -623,7 +623,7 @@ jQuery(document).ready(function($) {
 		}
 
 		// Build gallery set from parent container if available
-		var parentGallery = $(this).closest('.oxy-gallery, .cm-gallery-grid, [id*="gallery"], .cm-features-grid, .cm-testimoni-grid, .cm-review-grid, #div_block-1494-100, #div_block-989-100, .cm-features-wrap, #section-12-100, #section-166-100');
+		var parentGallery = $(this).closest('.oxy-gallery, .cm-gallery-grid, [id*="gallery"], .cmd-mosaic-grid, .cmd-mosaic-section, #cmd-outlet-gallery, [data-gallery="mitra-gallery"], .cm-features-grid, .cm-testimoni-grid, .cm-review-grid, #div_block-1494-100, #div_block-989-100, .cm-features-wrap, #section-12-100, #section-166-100');
 		var galleryItems = [];
 		var clickedIndex = 0;
 

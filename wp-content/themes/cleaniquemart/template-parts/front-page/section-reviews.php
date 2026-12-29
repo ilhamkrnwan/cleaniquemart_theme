@@ -178,9 +178,10 @@ $theme_uri = get_template_directory_uri();
 		});
 		</script>
 		<div class="cm-review-btn-wrap">
-			<a id="link-1348-100" class="ct-link oxel_icon_button__container" href="https://api.whatsapp.com/send/?phone=6287885590088&#038;text=Halo+%2Acleaniquemart.com%2A+Saya+Mau+Minta+Informasi+Tentang+Mitra+Cleanique+Mart%2A&#038;type=phone_number&#038;app_absent=0" target="_self" rel="nofollow" role="button">
-				<div id="fancy_icon-1349-100" class="ct-fancy-icon oxel_icon_button_icon"><svg id="svg-fancy_icon-1349-100"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg></div>
-				<div id="text_block-1350-100" class="ct-text-block oxel_icon_button_text">HUBUNGI KAMI</div>
+			<a id="link-1348-100" class="ct-link cm-btn-wa" href="<?php echo esc_url( cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Mau Minta Informasi Produk dan Kemitraan Cleanique Mart' ) ); ?>" target="_blank" rel="nofollow noopener">
+				<svg class="cm-btn-wa-icon" aria-hidden="true"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg>
+				<span>Konsultasi Produk &amp; Mitra</span>
+				<svg class="cm-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
 			</a>
 		</div>
 	</div>

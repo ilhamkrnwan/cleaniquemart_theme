@@ -125,6 +125,12 @@ function cleaniquemart_render_outlet_meta_box( $post ) {
 	$instagram  = get_post_meta( $post->ID, '_outlet_instagram', true );
 	$tiktok     = get_post_meta( $post->ID, '_outlet_tiktok', true );
 	$facebook   = get_post_meta( $post->ID, '_outlet_facebook', true );
+	$shopee      = get_post_meta( $post->ID, '_outlet_shopee', true );
+	$shopee_name = get_post_meta( $post->ID, '_outlet_shopee_name', true );
+	$tiktok_shop = get_post_meta( $post->ID, '_outlet_tiktok_shop', true );
+	$testimonial = get_post_meta( $post->ID, '_outlet_testimonial', true );
+	$video_embed = get_post_meta( $post->ID, '_outlet_video_embed', true );
+	$ig_post     = get_post_meta( $post->ID, '_outlet_ig_post', true );
 
 	if ( empty( $hours ) ) {
 		$hours = 'Senin – Minggu: 08.00 – 20.00 WIB';
@@ -241,6 +247,42 @@ function cleaniquemart_render_outlet_meta_box( $post ) {
 				<span class="cm-meta-desc">URL Halaman Facebook gerai mitra.</span>
 			</td>
 		</tr>
+		<tr>
+			<th><label for="outlet_shopee"><?php esc_html_e( 'Marketplace Shopee', 'cleaniquemart' ); ?></label></th>
+			<td>
+				<input type="text" id="outlet_shopee" name="outlet_shopee" value="<?php echo esc_attr( $shopee ); ?>" placeholder="Contoh: https://shopee.co.id/... atau Cleanique Wangi Pacitan" style="margin-bottom:6px;" />
+				<input type="text" id="outlet_shopee_name" name="outlet_shopee_name" value="<?php echo esc_attr( $shopee_name ); ?>" placeholder="Nama Toko Shopee (Contoh: Cleanique Wangi Pacitan)" />
+				<span class="cm-meta-desc">Link dan nama toko Shopee resmi gerai mitra.</span>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="outlet_tiktok_shop"><?php esc_html_e( 'Marketplace TikTok Shop', 'cleaniquemart' ); ?></label></th>
+			<td>
+				<input type="text" id="outlet_tiktok_shop" name="outlet_tiktok_shop" value="<?php echo esc_attr( $tiktok_shop ); ?>" placeholder="Contoh: cleaniquemartpacitan atau https://www.tiktok.com/@cleaniquemartpacitan" />
+				<span class="cm-meta-desc">Username atau URL toko TikTok Shop cabang mitra.</span>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="outlet_testimonial"><?php esc_html_e( 'Testimoni Mitra Cabang', 'cleaniquemart' ); ?></label></th>
+			<td>
+				<textarea id="outlet_testimonial" name="outlet_testimonial" rows="4" placeholder="Cerita atau kutipan pengalaman mitra selama menjalankan bisnis Cleanique Mart"><?php echo esc_textarea( $testimonial ); ?></textarea>
+				<span class="cm-meta-desc">Kutipan testimoni pemilik gerai/mitra yang akan ditampilkan di card ulasan.</span>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="outlet_video_embed"><?php esc_html_e( 'Embed Video TikTok (Opsional)', 'cleaniquemart' ); ?></label></th>
+			<td>
+				<textarea id="outlet_video_embed" name="outlet_video_embed" rows="4" placeholder="Tempel kode embed TikTok seperti <blockquote class='tiktok-embed' ...>"><?php echo esc_textarea( $video_embed ); ?></textarea>
+				<span class="cm-meta-desc">Kode embed resmi video TikTok (review atau liputan gerai).</span>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="outlet_ig_post"><?php esc_html_e( 'Postingan / Video Instagram (Opsional)', 'cleaniquemart' ); ?></label></th>
+			<td>
+				<input type="text" id="outlet_ig_post" name="outlet_ig_post" value="<?php echo esc_attr( $ig_post ); ?>" placeholder="Contoh: https://www.instagram.com/p/DY3hZfJv82S/" />
+				<span class="cm-meta-desc">Link postingan reel atau video Instagram liputan gerai.</span>
+			</td>
+		</tr>
 	</table>
 	<?php
 }
@@ -268,10 +310,15 @@ function cleaniquemart_save_outlet_meta( $post_id ) {
 		'_outlet_hours'      => 'sanitize_text_field',
 		'_outlet_status'     => 'sanitize_text_field',
 		'_outlet_maps_query' => 'sanitize_text_field',
-		'_outlet_address'    => 'sanitize_textarea_field',
-		'_outlet_instagram'  => 'esc_url_raw',
-		'_outlet_tiktok'     => 'esc_url_raw',
-		'_outlet_facebook'   => 'esc_url_raw',
+		'_outlet_address'     => 'sanitize_textarea_field',
+		'_outlet_instagram'   => 'esc_url_raw',
+		'_outlet_tiktok'      => 'esc_url_raw',
+		'_outlet_facebook'    => 'esc_url_raw',
+		'_outlet_shopee'      => 'sanitize_text_field',
+		'_outlet_shopee_name' => 'sanitize_text_field',
+		'_outlet_tiktok_shop' => 'sanitize_text_field',
+		'_outlet_testimonial' => 'sanitize_textarea_field',
+		'_outlet_ig_post'     => 'sanitize_text_field',
 	);
 
 	foreach ( $fields as $meta_key => $sanitizer ) {
@@ -296,6 +343,37 @@ function cleaniquemart_save_outlet_meta( $post_id ) {
 			),
 		);
 		update_post_meta( $post_id, '_outlet_maps_embed', wp_kses( trim( $_POST['outlet_maps_embed'] ), $allowed_html ) );
+	}
+
+	// Video Embed (TikTok / Video Embed HTML)
+	if ( isset( $_POST['outlet_video_embed'] ) ) {
+		$allowed_video_html = array(
+			'blockquote' => array(
+				'class'         => true,
+				'cite'          => true,
+				'data-video-id' => true,
+				'style'         => true,
+			),
+			'section'    => array(),
+			'a'          => array(
+				'target' => true,
+				'title'  => true,
+				'href'   => true,
+			),
+			'script'     => array(
+				'async' => true,
+				'src'   => true,
+			),
+			'iframe'     => array(
+				'src'             => true,
+				'width'           => true,
+				'height'          => true,
+				'style'           => true,
+				'frameborder'     => true,
+				'allowfullscreen' => true,
+			),
+		);
+		update_post_meta( $post_id, '_outlet_video_embed', wp_kses( trim( $_POST['outlet_video_embed'] ), $allowed_video_html ) );
 	}
 
 	// Services (array)
@@ -417,6 +495,14 @@ function cleaniquemart_get_all_outlets() {
 				$region_lbl  = $regions[0]->name;
 			}
 
+			// Normalized region filter slug for UI buttons (e.g. jawa-timur -> jatim, jawa-tengah-diy -> jateng-diy)
+			$filter_slug = $region_slug;
+			if ( 'jawa-timur' === $region_slug ) {
+				$filter_slug = 'jatim';
+			} elseif ( 'jawa-tengah-diy' === $region_slug ) {
+				$filter_slug = 'jateng-diy';
+			}
+
 			// Image
 			$image_url = '';
 			if ( has_post_thumbnail( $post_id ) ) {
@@ -427,28 +513,35 @@ function cleaniquemart_get_all_outlets() {
 			$facilities = get_post_meta( $post_id, '_outlet_facilities', true );
 
 			$outlets[] = array(
-				'id'         => get_post_field( 'post_name', $post_id ),
-				'post_id'    => $post_id,
-				'name'       => get_the_title(),
-				'permalink'  => get_permalink( $post_id ),
-				'region'     => $region_slug,
-				'region_lbl' => $region_lbl,
-				'city'       => get_post_meta( $post_id, '_outlet_city', true ),
-				'addr'       => get_post_meta( $post_id, '_outlet_address', true ),
-				'landmark'   => get_post_meta( $post_id, '_outlet_landmark', true ),
-				'phone'      => get_post_meta( $post_id, '_outlet_phone_wa', true ),
-				'hours'      => get_post_meta( $post_id, '_outlet_hours', true ),
-				'image'      => $image_url,
-				'maps_query' => get_post_meta( $post_id, '_outlet_maps_query', true ),
-				'maps_embed' => get_post_meta( $post_id, '_outlet_maps_embed', true ),
-				'status'     => get_post_meta( $post_id, '_outlet_status', true ),
-				'services'   => is_array( $services ) ? $services : array(),
-				'facilities' => is_array( $facilities ) ? $facilities : array(),
-				'gallery'    => get_post_meta( $post_id, '_outlet_gallery', true ),
-				'instagram'  => get_post_meta( $post_id, '_outlet_instagram', true ),
-				'tiktok'     => get_post_meta( $post_id, '_outlet_tiktok', true ),
-				'facebook'   => get_post_meta( $post_id, '_outlet_facebook', true ),
-				'content'    => get_post_field( 'post_content', $post_id ),
+				'id'          => get_post_field( 'post_name', $post_id ),
+				'post_id'     => $post_id,
+				'name'        => get_the_title(),
+				'permalink'   => get_permalink( $post_id ),
+				'region'      => $filter_slug,
+				'region_slug' => $region_slug,
+				'region_lbl'  => $region_lbl,
+				'city'        => get_post_meta( $post_id, '_outlet_city', true ),
+				'addr'        => get_post_meta( $post_id, '_outlet_address', true ),
+				'landmark'    => get_post_meta( $post_id, '_outlet_landmark', true ),
+				'phone'       => get_post_meta( $post_id, '_outlet_phone_wa', true ),
+				'hours'       => get_post_meta( $post_id, '_outlet_hours', true ),
+				'image'       => $image_url,
+				'maps_query'  => get_post_meta( $post_id, '_outlet_maps_query', true ),
+				'maps_embed'  => get_post_meta( $post_id, '_outlet_maps_embed', true ),
+				'status'      => get_post_meta( $post_id, '_outlet_status', true ),
+				'services'    => is_array( $services ) ? $services : array(),
+				'facilities'  => is_array( $facilities ) ? $facilities : array(),
+				'gallery'     => get_post_meta( $post_id, '_outlet_gallery', true ),
+				'instagram'   => get_post_meta( $post_id, '_outlet_instagram', true ),
+				'tiktok'      => get_post_meta( $post_id, '_outlet_tiktok', true ),
+				'facebook'    => get_post_meta( $post_id, '_outlet_facebook', true ),
+				'shopee'      => get_post_meta( $post_id, '_outlet_shopee', true ),
+				'shopee_name' => get_post_meta( $post_id, '_outlet_shopee_name', true ),
+				'tiktok_shop' => get_post_meta( $post_id, '_outlet_tiktok_shop', true ),
+				'testimonial' => get_post_meta( $post_id, '_outlet_testimonial', true ),
+				'video_embed' => get_post_meta( $post_id, '_outlet_video_embed', true ),
+				'ig_post'     => get_post_meta( $post_id, '_outlet_ig_post', true ),
+				'content'     => get_post_field( 'post_content', $post_id ),
 			);
 		}
 		wp_reset_postdata();
@@ -872,6 +965,35 @@ function cleaniquemart_get_outlet_gallery_items( $outlet, $img_dir = '' ) {
 					'title' => 'Display Aneka Sabun & Parfum Laundry',
 					'desc'  => '30 varian bibit parfum laundry standar hotel dan deterjen konsentrat hemat.',
 					'badge' => 'Koleksi Produk',
+				),
+			);
+			break;
+
+		case 'pacitan':
+			$items = array(
+				array(
+					'url'   => $img_dir . 'Thumbnail-Mitra-Cleanique-Mart-Pacitan.webp',
+					'title' => 'Tampak Depan Gerai Cleanique Mart Pacitan',
+					'desc'  => 'Gerai resmi Cleanique Mart di Pacitan melayani kebutuhan sabun curah dan chemical laundry berstandar resmi Kemenkes RI.',
+					'badge' => 'Tampak Depan',
+				),
+				array(
+					'url'   => $img_dir . 'Cleanique-Mart-Pacitan-Refill-Station.webp',
+					'title' => 'Stasiun Pengisian Sabun Curah (Refill Station)',
+					'desc'  => 'Dispenser kran higienis standar lab pabrik untuk isi ulang deterjen matic, softener, dan cuci piring hemat s/d 50%.',
+					'badge' => 'Refill Station',
+				),
+				array(
+					'url'   => $img_dir . 'Cleanique-Mart-Pacitan-Produk.webp',
+					'title' => 'Display Produk & Koleksi Parfum Laundry',
+					'desc'  => 'Etalase 30 pilihan varian bibit parfum laundry standar hotel dan biang konsentrat hemat biaya.',
+					'badge' => 'Display Produk',
+				),
+				array(
+					'url'   => $img_dir . 'Cleanique-Mart-Pacitan-Interior.webp',
+					'title' => 'Interior Toko & Rak Persediaan Sabun',
+					'desc'  => 'Ruang depot bersih, tertata rapi, menyediakan jerigen kemasan dan menerima botol isi ulang dari rumah.',
+					'badge' => 'Interior Toko',
 				),
 			);
 			break;

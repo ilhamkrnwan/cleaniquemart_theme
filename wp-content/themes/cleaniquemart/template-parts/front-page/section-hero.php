@@ -13,10 +13,10 @@ $theme_uri = get_template_directory_uri();
 ?>
 <section id="section-3-100" class="ct-section ct-section-with-shape-divider">
 	<div class="ct-section-inner-wrap">
-		<div class="cm-badge-glass-hero" style="margin-bottom:14px;">Depot Isi Ulang Sabun Resmi Berizin Kemenkes RI</div>
+		<div class="cm-badge-glass-hero">Depot Isi Ulang Sabun Resmi Berizin Kemenkes RI</div>
 		<p id="text_block-5-100" class="ct-text-block atomic-subheading">Peluang Usaha Aneka Sabun dengan Potensi Omzet <b><span id="span-202-100" class="ct-span">50+ Juta/Bulan!</span></b></p>
 		<div id="div_block-341-100" class="ct-div-block">
-			<h1 id="headline-4-100" class="ct-headline atomic-primary-heading">Peluang Usaha 2026 Potensi Profit Besar</h1>
+			<h1 id="headline-4-100" class="ct-headline atomic-primary-heading">Peluang Usaha <?php echo esc_html( wp_date( 'Y', time() + 7 * DAY_IN_SECONDS ) ); ?> Potensi Profit Besar</h1>
 			<img id="image-343-100" alt="" src="<?php echo esc_url($theme_uri); ?>/assets/images/line-1.gif" class="ct-image" sizes="(max-width: 300px) 100vw, 300px" />
 		</div>
 		<div id="new_columns-259-100" class="ct-new-columns">
@@ -73,14 +73,20 @@ $theme_uri = get_template_directory_uri();
 		</div>
 		<div id="new_columns-1569-100" class="ct-new-columns">
 			<div id="div_block-1570-100" class="ct-div-block">
-				<a id="link-6-100" class="ct-link oxel_icon_button__container" href="https://api.whatsapp.com/send/?phone=6287885590088&amp;text=Halo+%2Acleaniquemart.com%2A+Saya+Mau+Minta+Informasi+Tentang+Mitra+Cleanique+Mart%2A&amp;type=phone_number&amp;app_absent=0" target="_self" rel="nofollow" role="button">
-					<div id="fancy_icon-7-100" class="ct-fancy-icon oxel_icon_button_icon"><svg id="svg-fancy_icon-7-100"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg></div>
-					<div id="text_block-8-100" class="ct-text-block oxel_icon_button_text">KONSULTASI GRATIS</div>
+				<?php
+				$hero_wa_url       = cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Mau Minta Informasi Tentang Mitra Cleanique Mart' );
+				$hero_proposal_url = get_theme_mod( 'cleaniquemart_proposal_url', 'https://drive.google.com/file/d/1R-UhhK5TSumOxNIOZm3mZxmxyn-Y0PGF/view?usp=sharing' );
+				?>
+				<a id="link-6-100" class="ct-link cm-btn-wa" href="<?php echo esc_url( $hero_wa_url ); ?>" target="_blank" rel="nofollow noopener">
+					<svg class="cm-btn-wa-icon" aria-hidden="true"><use xlink:href="#FontAwesomeicon-whatsapp"></use></svg>
+					<span>Konsultasi Gratis via WA</span>
+					<svg class="cm-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
 				</a>
 			</div>
 			<div id="div_block-1588-100" class="ct-div-block">
-				<a id="link-1530-100" class="ct-link oxel_icon_button__container" href="https://drive.google.com/file/d/1R-UhhK5TSumOxNIOZm3mZxmxyn-Y0PGF/view?usp=sharing" target="_self" rel="nofollow" role="button">
-					<div id="text_block-1532-100" class="ct-text-block oxel_icon_button_text">DOWNLOAD PROPOSAL</div>
+				<a id="link-1530-100" class="ct-link cm-btn-secondary" href="<?php echo esc_url( $hero_proposal_url ); ?>" target="_blank" rel="noopener">
+					<svg class="cm-btn-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+					<span>Unduh Proposal PDF</span>
 				</a>
 			</div>
 		</div>

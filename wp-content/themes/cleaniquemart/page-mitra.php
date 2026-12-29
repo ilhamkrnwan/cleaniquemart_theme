@@ -159,7 +159,7 @@ $outlets = array(
 	),
 	array(
 		'id'         => 'temanggung-1',
-		'name'       => 'Cleanique Mart Pacitan 1',
+		'name'       => 'Cleanique Mart Temanggung 1',
 		'region'     => 'jateng-diy',
 		'region_lbl' => 'Jawa Tengah & DIY',
 		'city'       => 'Temanggung, Jawa Tengah',
@@ -186,7 +186,7 @@ $outlets = array(
 	),
 	array(
 		'id'         => 'temanggung-2',
-		'name'       => 'Cleanique Mart Pacitan 2',
+		'name'       => 'Cleanique Mart Temanggung 2',
 		'region'     => 'jateng-diy',
 		'region_lbl' => 'Jawa Tengah & DIY',
 		'city'       => 'Temanggung, Jawa Tengah',
@@ -290,6 +290,33 @@ $outlets = array(
 			'Pembayaran QRIS & Tunai',
 			'Dispenser Higienis Bebas Debu & Kontaminasi',
 			'Pelayanan Bersahabat & Ramah'
+		)
+	),
+	array(
+		'id'         => 'cleanique-mart-pacitan',
+		'name'       => 'Cleanique Mart Pacitan',
+		'region'     => 'jatim',
+		'region_lbl' => 'Jawa Timur',
+		'city'       => 'Pacitan, Jawa Timur',
+		'addr'       => 'Ruko Bangunsari, Kecamatan Pacitan, Kabupaten Pacitan',
+		'landmark'   => 'Kawasan Ruko Bangunsari, Kecamatan Pacitan',
+		'phone'      => '087817304747',
+		'hours'      => 'Senin – Minggu: 08.00 – 20.00 WIB',
+		'image'      => 'Thumbnail-Mitra-Cleanique-Mart-Pacitan.webp',
+		'maps_query' => 'https://maps.app.goo.gl/yXYndH3PmewbNL1m6',
+		'status'     => 'Mitra Resmi Terverifikasi',
+		'services'   => array(
+			'Pusat Isi Ulang Sabun Curah & Kimia Laundry Pacitan',
+			'30 Koleksi Varian Parfum Laundry Tahan Lama Grade A',
+			'Biang Konsentrat Deterjen Matic, Softener & Karbol Wangi',
+			'Layanan Pembelian Refill Jerigen 5L & Bawa Botol Sendiri',
+			'Pemesanan Online via Shopee & TikTok Shop Resmi Cabang'
+		),
+		'facilities' => array(
+			'Lokasi Ruko Strategis & Parkir Luas Nyaman',
+			'Metode Pembayaran QRIS Semua Bank/E-Wallet & Tunai',
+			'Kran Dispenser Higienis Standar PKRT Kemenkes RI',
+			'Pelayanan Ramah & Konsultasi Varian Parfum Gratis'
 		)
 	),
 	array(

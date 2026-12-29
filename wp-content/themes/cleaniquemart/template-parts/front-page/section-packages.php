@@ -140,8 +140,8 @@ $theme_uri = get_template_directory_uri();
 						</div>
 					</div>
 
-					<a id="link-851-100" class="ct-link cm-pkg-cta" href="https://api.whatsapp.com/send/?phone=6287885590088&amp;text=Halo+%2Acleaniquemart.com%2A+Saya+Mohon+Informasi+untuk+Promo+Paket+Starter+%2ACleanique%20Mart%20%2A&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="nofollow">
-						<h5 id="text_block-852-100" class="ct-text-block">ORDER SEKARANG</h5>
+					<a id="link-851-100" class="ct-link cm-pkg-cta" href="<?php echo esc_url( cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Mohon Informasi untuk Promo Paket Starter *Cleanique Mart*' ) ); ?>" target="_blank" rel="nofollow noopener">
+						<span id="text_block-852-100" class="cm-pkg-cta-label">Pilih Paket Starter</span>
 					</a>
 				</div>
 
@@ -265,8 +265,8 @@ $theme_uri = get_template_directory_uri();
 							</div>
 						</div>
 					</div>
-					<a id="link-906-100" class="ct-link cm-pkg-cta" href="https://api.whatsapp.com/send/?phone=6287885590088&amp;text=Halo+%2Acleaniquemart.com%2A+Saya+Mohon+Informasi+untuk+Promo+Paket+King+%2ACleanique%20Mart%20%20%2A&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="nofollow">
-						<h5 id="text_block-907-100" class="ct-text-block">ORDER SEKARANG</h5>
+					<a id="link-906-100" class="ct-link cm-pkg-cta" href="<?php echo esc_url( cleaniquemart_get_wa_url( 'Halo *cleaniquemart.com* Saya Mohon Informasi untuk Promo Paket King *Cleanique Mart*' ) ); ?>" target="_blank" rel="nofollow noopener">
+						<span id="text_block-907-100" class="cm-pkg-cta-label">Pilih Paket King</span>
 					</a>
 				</div>
 

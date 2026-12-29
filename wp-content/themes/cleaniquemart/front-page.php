@@ -38,10 +38,13 @@ get_template_part( 'template-parts/front-page/section', 'reviews' );
 // 8. Pilihan Paket Usaha (Paket Starter & Paket King)
 get_template_part( 'template-parts/front-page/section', 'packages' );
 
-// 9. Cara Bergabung
+// 9. Peluang Agen Cleanique Laundry (Referral & Pasif Income)
+get_template_part( 'template-parts/front-page/section', 'agent-referral' );
+
+// 10. Cara Bergabung
 get_template_part( 'template-parts/front-page/section', 'how-to-join' );
 
-// 10. CTA Final WhatsApp
+// 11. CTA Final WhatsApp
 get_template_part( 'template-parts/front-page/section', 'cta-final' );
 
 get_footer();
